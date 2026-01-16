@@ -1,0 +1,77 @@
+<div class="new-chat-container">
+  <div class="new-chat-header">
+    <button class="back-btn" (click)="goBack()">
+      <span class="icon">←</span>
+    </button>
+    <h2>Nuevo Chat</h2>
+  </div>
+
+  <div class="form-container">
+    <form [formGroup]="newChatForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Nombre del contacto</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Ej: Asistente Virtual"
+          class="form-input"
+          [class.error]="nameControl?.invalid && nameControl?.touched"
+        />
+        @if (nameControl?.invalid && nameControl?.touched) {
+          <div class="error-message">
+            @if (nameControl?.errors?.['required']) {
+              <span>El nombre es obligatorio</span>
+            }
+            @if (nameControl?.errors?.['minlength']) {
+              <span>El nombre debe tener al menos 2 caracteres</span>
+            }
+            @if (nameControl?.errors?.['maxlength']) {
+              <span>El nombre no puede superar los 50 caracteres</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Selecciona un avatar</label>
+        <div class="avatar-grid">
+          @for (avatar of avatarOptions; track avatar) {
+            <button
+              type="button"
+              class="avatar-option"
+              [class.selected]="avatarControl?.value === avatar"
+              (click)="selectAvatar(avatar)"
+            >
+              {{ avatar }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <h3>Vista previa</h3>
+        <div class="preview-chat-item">
+          <div class="preview-avatar">{{ avatarControl?.value }}</div>
+          <div class="preview-info">
+            <h4>{{ nameControl?.value || 'Nombre del contacto' }}</h4>
+            <p>En línea</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="goBack()">
+          Cancelar
+        </button>
+        <button 
+          type="submit" 
+          class="btn-create"
+          [disabled]="newChatForm.invalid"
+        >
+          Crear Chat
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

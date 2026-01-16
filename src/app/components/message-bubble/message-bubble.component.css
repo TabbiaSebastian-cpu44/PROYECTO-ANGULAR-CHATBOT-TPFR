@@ -1,0 +1,101 @@
+.message-wrapper {
+  display: flex;
+  margin-bottom: 4px;
+  animation: slideUp 0.3s ease-out;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.bot-message {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 65%;
+  padding: 6px 7px 8px 9px;
+  border-radius: 7.5px;
+  position: relative;
+  word-wrap: break-word;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  transition: transform 0.1s ease-out;
+}
+
+.user-message .message-bubble {
+  background-color: var(--bg-message-out);
+  border-top-right-radius: 0;
+}
+
+.bot-message .message-bubble {
+  background-color: var(--bg-message-in);
+  border-top-left-radius: 0;
+}
+
+.message-text {
+  font-size: 14.2px;
+  color: var(--text-primary);
+  margin: 0 0 2px 0;
+  line-height: 19px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message-time {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  float: right;
+  margin-top: 4px;
+  margin-left: 8px;
+}
+
+.user-message .message-time {
+  color: rgba(255, 255, 255, 0.63);
+}
+
+.message-status {
+  display: inline-flex;
+  align-items: center;
+}
+
+.status-icon {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 15px;
+}
+
+.status-icon.read {
+  color: #53bdeb;
+}
+
+.check-icon {
+  width: 16px;
+  height: 15px;
+  fill: rgba(255, 255, 255, 0.45);
+}
+
+.check-icon.read {
+  fill: #53bdeb;
+}
+
+/* Animación de entrada */
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .message-bubble {
+    max-width: 85%;
+  }
+}

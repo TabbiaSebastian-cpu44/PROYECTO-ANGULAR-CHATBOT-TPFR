@@ -1,0 +1,63 @@
+<div class="chat-list-container">
+ 
+  <div class="chat-list-header">
+    <div class="user-info">
+      <div class="user-avatar">
+        <img src="https://i.pravatar.cc/150?img=33" alt="Usuario" class="avatar-img">
+      </div>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" (click)="navigateToNewChat()" title="Nuevo chat">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.005 3.175H4.674C3.642 3.175 3 3.789 3 4.821V21.02l3.544-3.514h12.461c1.033 0 2.064-1.06 2.064-2.093V4.821c-.001-1.032-1.032-1.646-2.064-1.646zm-4.989 9.869H7.041V11.1h6.975v1.944zm3-4H7.041V7.1h9.975v1.944z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-container">
+    <div class="search-wrapper">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.009 13.805h-.636l-.22-.219a5.184 5.184 0 0 0 1.256-3.386 5.207 5.207 0 1 0-5.207 5.208 5.183 5.183 0 0 0 3.385-1.255l.221.22v.635l4.004 3.999 1.194-1.195-3.997-4.007zm-4.808 0a3.605 3.605 0 1 1 0-7.21 3.605 3.605 0 0 1 0 7.21z"/></svg>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar o empezar un chat nuevo"
+        (input)="onSearchChange($event)"
+      />
+    </div>
+  </div>
+
+  <div class="chats-list">
+    @for (chat of filteredChats(); track chat.id) {
+      <a [routerLink]="['/chats', chat.id]" class="chat-item" routerLinkActive="active">
+        <div class="chat-avatar">
+          @if (chat.avatar.startsWith('http')) {
+            <img [src]="chat.avatar" alt="Avatar" class="avatar-img">
+          } @else {
+            <span class="avatar-emoji">{{ chat.avatar }}</span>
+          }
+        </div>
+        <div class="chat-info">
+          <div class="chat-header-info">
+            <h3 class="chat-name">{{ chat.name }}</h3>
+            <span class="chat-time">{{ chat.lastMessageTime | timeFormat }}</span>
+          </div>
+          <div class="chat-preview">
+            <p class="last-message">
+              @if (chat.status === 'typing') {
+                <span class="typing-indicator">escribiendo...</span>
+              } @else {
+                {{ chat.lastMessage || 'Sin mensajes' }}
+              }
+            </p>
+            @if (chat.unreadCount && chat.unreadCount > 0) {
+              <span class="unread-badge">{{ chat.unreadCount }}</span>
+            }
+          </div>
+        </div>
+      </a>
+    } @empty {
+      <div class="empty-state">
+        <p>No se encontraron chats</p>
+      </div>
+    }
+  </div>
+</div>

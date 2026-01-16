@@ -1,59 +1,62 @@
-# ProyectoAngularFinalRecuperatorio
+# ChatBot IA - WhatsApp Clone
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Aplicación de chat inteligente con múltiples bots de IA, inspirada en WhatsApp Web.
 
-## Development server
+## Características Principales
 
-To start a local development server, run:
+- **Interfaz Dark Mode** estilo WhatsApp Web
+- **Robot animado** con 12 animaciones únicas
+- **Dos bots incluidos**: Asistente IA Profesional y Mauricio Jefe (estilo argentino)
+- **Diseño responsive** - Desktop y móvil
+- **Persistencia local** - Los chats se guardan automáticamente
+- **Selector de emojis** y menú de adjuntos
+- **Búsqueda en chat** y opciones de menú
+- **Crear bots personalizados**
+
+## Instalación
 
 ```bash
+# Clonar repositorio
+git clone https://github.com/tu-usuario/chatbot-ia.git
+cd chatbot-ia
+
+# Instalar dependencias
+npm install
+
+# Iniciar aplicación
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abrir en el navegador: `http://localhost:4200`
 
-## Code scaffolding
+## Tecnologías
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 21
+- TypeScript 5.5
+- RxJS + Signals
+- LocalStorage API
+- CSS Animations
 
-```bash
-ng generate component component-name
+## 📁 Estructura
+
+```
+src/app/
+├── components/    # Componentes (chat-list, chat-window, etc.)
+├── services/      # Lógica de la app (chat.service)
+├── models/        # Interfaces TypeScript
+└── pipes/         # Pipes personalizados
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Uso
 
-```bash
-ng generate --help
-```
+1. Selecciona un bot de la lista
+2. Escribe tu mensaje y envía
+3. El bot responderá automáticamente según el contexto
 
-## Building
+## Autor
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**[Octavio Sebastian Tabbia]**  
+📧 Email: Octaviosebastiantabbia@gmail.com
+📚 Materia: Curso de Angular
+👨‍🏫 Profesor: Matias Gimenez
+📅 Año: 2026
