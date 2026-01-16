@@ -1,4 +1,4 @@
-# ChatBot IA - WhatsApp Clone
+# ChatBot IA 
 
 Aplicación de chat inteligente con múltiples bots de IA, inspirada en WhatsApp Web.
 
